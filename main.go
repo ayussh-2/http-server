@@ -1,39 +1,40 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
 	"net"
 	"strconv"
+	"time"
+	"tinyhttpd/http"
 	"tinyhttpd/utils"
 )
 
 
 
 func handleClient(conn net.Conn){
-defer conn.Close()
+
+	defer conn.Close()
 	
-	clientAddr := conn.RemoteAddr().String()
-	fmt.Println("Client connected:", clientAddr)
-
-	reader := bufio.NewReader(conn)
-
-	for {
-		message, err := reader.ReadString('\n') // reads every line 
-
-		if err != nil {
-			fmt.Println("Client disconnected:", clientAddr)
-			return
-		}
-
-		fmt.Printf("Received from %s: %s", clientAddr, message)
-
-		_, err = conn.Write([]byte("You said: " + message))
-		if err != nil {
-			fmt.Println("Error writing to client:", err)
-			return
-		}
+	start := time.Now()
+	req,err := http.ParseRequest(conn)
+	if err!=nil{
+		 fmt.Printf("failed to read request: %v\n", err)
+		 return
 	}
+
+	response := "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nHello World!"
+	conn.Write([]byte(response))
+
+	duration := time.Since(start)
+	responseSize := len(response)
+
+	fmt.Printf("%s %s %s %.2fms - %dB\n",
+		req.Method,
+		req.Path,
+		utils.ColorStatus(200),
+		float64(duration.Microseconds())/1000.0,
+		responseSize,
+	)
 	
 }
 
@@ -47,7 +48,7 @@ func main() {
 		fmt.Println("Error starting the server: ",err)
 	}
 
-	fmt.Println("server has started at port "+port)
+	fmt.Println("Server has started at port "+port)
 	
 	// infinite loop to accept connections
 	for {
@@ -58,10 +59,6 @@ func main() {
 		}
 
 		handleClient(conn)
-
-		
-
-		
 }
 
 
