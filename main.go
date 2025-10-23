@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"net"
 	"strconv"
@@ -14,8 +15,26 @@ defer conn.Close()
 	
 	clientAddr := conn.RemoteAddr().String()
 	fmt.Println("Client connected:", clientAddr)
+
+	reader := bufio.NewReader(conn)
+
+	for {
+		message, err := reader.ReadString('\n') // reads every line 
+
+		if err != nil {
+			fmt.Println("Client disconnected:", clientAddr)
+			return
+		}
+
+		fmt.Printf("Received from %s: %s", clientAddr, message)
+
+		_, err = conn.Write([]byte("You said: " + message))
+		if err != nil {
+			fmt.Println("Error writing to client:", err)
+			return
+		}
+	}
 	
-	conn.Write([]byte("Hello from server!\n"))
 }
 
 
