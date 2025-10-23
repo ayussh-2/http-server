@@ -9,8 +9,6 @@ import (
 	"tinyhttpd/utils"
 )
 
-
-
 func handleClient(conn net.Conn) {
 	defer conn.Close()
 
@@ -37,30 +35,26 @@ func handleClient(conn net.Conn) {
 	)
 }
 
-
-
 func main() {
 
 	port := ":" + strconv.Itoa(utils.PORT)
 
 	listener, err := net.Listen("tcp", port)
 	if err != nil {
-		fmt.Println("Error starting the server: ",err)
+		fmt.Println("Error starting the server: ", err)
 	}
 
-	fmt.Println("Server has started at: http://localhost"+port)
-	
+	fmt.Println("Server has started at: http://localhost" + port)
+
 	// infinite loop to accept connections
 	for {
 		conn, err := listener.Accept()
 		if err != nil {
-			fmt.Println("error accepting connection:: ",err)
+			fmt.Println("error accepting connection:: ", err)
 			continue // error aaye lekin server baaki ka connection accept kare
 		}
 
 		handleClient(conn)
-}
+	}
 
-
-	
 }

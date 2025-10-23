@@ -5,7 +5,7 @@ import (
 	"time"
 )
 
-func HandleResponse(content string) (*HTTPResponse) {
+func HandleResponse(content string) *HTTPResponse {
 	var statusCode int
 	var statusText string
 	var body string
@@ -44,9 +44,6 @@ func HandleResponse(content string) (*HTTPResponse) {
 		Body:       body,
 	}
 }
-
-
-
 
 // helper for converting response object
 func (r *HTTPResponse) String() string {

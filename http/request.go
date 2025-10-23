@@ -9,7 +9,6 @@ import (
 	"strings"
 )
 
-
 func ParseRequest(conn net.Conn) (*HTTPRequest, error) {
 	reader := bufio.NewReader(conn)
 
@@ -25,14 +24,14 @@ func ParseRequest(conn net.Conn) (*HTTPRequest, error) {
 	}
 
 	req := &HTTPRequest{
-		Method:  parts[0],
-		Path:    parts[1],
+		Method:   parts[0],
+		Path:     parts[1],
 		Protocol: parts[2],
-		Headers: make(map[string]string),
+		Headers:  make(map[string]string),
 	}
 
- 	// Read headers
-	for{
+	// Read headers
+	for {
 		line, err := reader.ReadString('\n')
 		if err != nil {
 			return nil, fmt.Errorf("failed to read headers: %v", err)
@@ -45,19 +44,18 @@ func ParseRequest(conn net.Conn) (*HTTPRequest, error) {
 
 		colonIndex := strings.Index(line, ":")
 		if colonIndex == -1 {
-			continue 
+			continue
 		}
 
-		key := strings.TrimSpace(line[:colonIndex]) // Authorization
+		key := strings.TrimSpace(line[:colonIndex])     // Authorization
 		value := strings.TrimSpace(line[colonIndex+1:]) // Bearer ey....
 		req.Headers[key] = value
 	}
 
-
 	// Read Body
 	if contentLength, ok := req.Headers["Content-Length"]; ok {
 		// validate and sanitize the Content-Length sent by the client
-		if lenValue, err := strconv.Atoi(contentLength); err == nil && lenValue > 0  {
+		if lenValue, err := strconv.Atoi(contentLength); err == nil && lenValue > 0 {
 
 			body := make([]byte, lenValue)
 			// reads the entire TCP stream that is curretly pointing on the starting of the body.

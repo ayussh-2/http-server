@@ -1,8 +1,5 @@
 package http
 
-
-
-
 // raw request
 
 // POST /api/login HTTP/1.1
@@ -14,8 +11,6 @@ package http
 
 // username=ayush&password=1234
 
-
-
 type HTTPRequest struct {
 	Method   string
 	Path     string
@@ -23,9 +18,6 @@ type HTTPRequest struct {
 	Headers  map[string]string
 	Body     string
 }
-
-
-
 
 // StatusCode: 200,
 // StatusText: "OK",
@@ -38,8 +30,8 @@ type HTTPRequest struct {
 // Body: "Hello, world!",
 
 type HTTPResponse struct {
-    StatusCode int
-    StatusText string
-    Headers    map[string]string
-    Body       string
+	StatusCode int
+	StatusText string
+	Headers    map[string]string
+	Body       string
 }
