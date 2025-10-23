@@ -23,3 +23,23 @@ type HTTPRequest struct {
 	Headers  map[string]string
 	Body     string
 }
+
+
+
+
+// StatusCode: 200,
+// StatusText: "OK",
+// Headers: map[string]string{
+// 	"Date":           "Fri, 24 Oct 2025 18:32:15 GMT",
+// 	"Content-Type":   "text/plain; charset=utf-8",
+// 	"Content-Length": "13",
+// 	"Connection":     "close",
+// },
+// Body: "Hello, world!",
+
+type HTTPResponse struct {
+    StatusCode int
+    StatusText string
+    Headers    map[string]string
+    Body       string
+}

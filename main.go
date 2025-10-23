@@ -11,44 +11,44 @@ import (
 
 
 
-func handleClient(conn net.Conn){
-
+func handleClient(conn net.Conn) {
 	defer conn.Close()
-	
+
 	start := time.Now()
-	req,err := http.ParseRequest(conn)
-	if err!=nil{
-		 fmt.Printf("failed to read request: %v\n", err)
-		 return
+	req, err := http.ParseRequest(conn)
+	duration := time.Since(start)
+
+	var response *http.HTTPResponse
+
+	if err != nil {
+		fmt.Printf("failed to read request: %v\n", err)
+		response = http.HandleResponse("")
+	} else {
+		response = http.HandleResponse("hello")
 	}
 
-	response := "HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\n\r\nHello World!"
-	conn.Write([]byte(response))
+	conn.Write([]byte(response.String()))
 
-	duration := time.Since(start)
-	responseSize := len(response)
-
-	fmt.Printf("%s %s %s %.2fms - %dB\n",
+	fmt.Printf("%s %s %s %.2fms\n",
 		req.Method,
 		req.Path,
-		utils.ColorStatus(200),
+		utils.ColorStatus(response.StatusCode),
 		float64(duration.Microseconds())/1000.0,
-		responseSize,
 	)
-	
 }
+
 
 
 func main() {
 
-	port := ":" + strconv.Itoa(utils.PORT) //string from int
+	port := ":" + strconv.Itoa(utils.PORT)
 
 	listener, err := net.Listen("tcp", port)
 	if err != nil {
 		fmt.Println("Error starting the server: ",err)
 	}
 
-	fmt.Println("Server has started at port "+port)
+	fmt.Println("Server has started at: http://localhost"+port)
 	
 	// infinite loop to accept connections
 	for {
